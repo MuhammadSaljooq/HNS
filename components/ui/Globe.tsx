@@ -77,6 +77,9 @@ export function Globe({ className }: { className?: string }) {
       size = canvas.offsetWidth || 420;
       canvas.width = size * dpr;
       canvas.height = size * dpr;
+      // Resizing clears the canvas; repaint when the loop isn't running
+      // (reduced motion draws a single still frame).
+      if (reduce && points.length) render();
     };
     resize();
     const ro = new ResizeObserver(resize);

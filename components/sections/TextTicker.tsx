@@ -2,7 +2,7 @@
 
 import { Marquee } from "@/components/ui/Marquee";
 
-const PHRASE = "NEVER MISS A FOLLOW-UP";
+const PHRASE = "YOUR BUSINESS. OUR SOFTWARE.";
 
 function Row({
   outlined,

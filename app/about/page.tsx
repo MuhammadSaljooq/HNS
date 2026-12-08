@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
+import { PointsRow } from "@/components/sections/PointsRow";
 import { Manifesto } from "@/components/sections/Manifesto";
-import { TeamGrid } from "@/components/sections/TeamGrid";
-import { Timeline } from "@/components/sections/Timeline";
+import { MethodIntro } from "@/components/sections/MethodIntro";
+import { MethodHorizontal } from "@/components/sections/MethodHorizontal";
 import { CTA } from "@/components/sections/CTA";
-import { site } from "@/content/site";
+import { aboutPillars } from "@/content/about";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    `The team behind ${site.product} — why we built an agent that never forgets a follow-up.`,
+    "Software experts focused on your business. We design and build custom software that solves real business challenges and simplifies operations.",
   path: "/about",
 });
 
@@ -18,14 +19,17 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="ABOUT"
-        title="We build software that remembers."
-        description={`${site.fullName} is a team of senior engineers and designers on a mission to end the forgotten follow-up. ${site.product} is how.`}
+        title="Software experts focused on your business."
+        description="We design and build custom software that solves real business challenges, simplifies operations, and helps you get more from your time, team, and investment."
       />
+      <PointsRow points={aboutPillars} label="How we work with you" />
       <Manifesto />
-      <TeamGrid />
-      <Timeline />
-      <CTA />
+      <MethodIntro />
+      <MethodHorizontal />
+      <CTA
+        lines={["Let's build the right", "solution for your business."]}
+        body="Tell us about your business, your challenges, and what you want to accomplish. We'll explore options and create a plan that fits your goals."
+      />
     </>
   );
 }

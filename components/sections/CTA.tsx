@@ -7,9 +7,22 @@ import { site } from "@/content/site";
 import { SplitText } from "@/components/ui/SplitText";
 import { Button } from "@/components/ui/Button";
 import { MagneticLink } from "@/components/ui/MagneticLink";
-import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Check } from "@/components/ui/Arrow";
 
-export function CTA() {
+export type CTAProps = {
+  /** Headline, one string per line. The final character renders in steel. */
+  lines?: string[];
+  body?: string;
+  /** Optional short assurances shown above the button. */
+  points?: string[];
+};
+
+const defaults = {
+  lines: ["Ready to see", "what's possible?"],
+  body: "Schedule a free consultation and let's explore how a custom solution can help your business run more efficiently and grow.",
+};
+
+export function CTA({ lines = defaults.lines, body = defaults.body, points }: CTAProps) {
   const ref = useRef<HTMLElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
@@ -32,11 +45,17 @@ export function CTA() {
     return () => ctx.revert();
   }, []);
 
+  const last = lines.length - 1;
+  // Longer headlines step down a size so each line stays on one line.
+  const longest = Math.max(...lines.map((l) => l.length));
+  const fontSize =
+    longest > 18 ? "clamp(2.25rem, 5.2vw, 4.75rem)" : "clamp(2.5rem, 7vw, 6rem)";
+
   return (
     <section
       ref={ref}
       data-theme="ink"
-      className="relative z-10 flex min-h-screen shadow-[0_2px_0_0_var(--color-ink)] flex-col items-center justify-center overflow-hidden bg-ink px-6 text-center text-paper"
+      className="relative z-10 flex min-h-screen shadow-[0_2px_0_0_var(--color-ink)] flex-col items-center justify-center overflow-hidden bg-ink px-6 py-32 text-center text-paper"
     >
       <div className="dot-grid pointer-events-none absolute inset-0" />
       {/* Accent radial glow */}
@@ -47,32 +66,50 @@ export function CTA() {
       />
 
       <div className="relative z-10 flex flex-col items-center">
-        <Eyebrow>PUT FOLLOW-UPS ON AUTOPILOT</Eyebrow>
         <h2
-          className="mt-8 max-w-5xl font-display font-medium leading-[0.9] tracking-[-0.04em]"
-          style={{ fontSize: "clamp(2.75rem, 8vw, 6.5rem)" }}
+          className="max-w-6xl font-display font-medium leading-[0.95] tracking-[-0.04em]"
+          style={{ fontSize }}
         >
-          <SplitText by="char" stagger={0.02}>
-            Ready to stop
-          </SplitText>
-          <br />
-          <SplitText by="char" stagger={0.02} delay={0.2}>
-            chasing people
-          </SplitText>
-          <span className="text-accent-ink">?</span>
+          {lines.map((line, i) => {
+            const isLast = i === last;
+            const text = isLast ? line.slice(0, -1) : line;
+            return (
+              <span key={line} className="block">
+                <SplitText by="char" stagger={0.02} delay={i * 0.2}>
+                  {text}
+                </SplitText>
+                {isLast && <span className="text-accent-ink">{line.slice(-1)}</span>}
+              </span>
+            );
+          })}
         </h2>
+
+        <p className="mt-8 max-w-xl text-base leading-relaxed text-paper/70 md:text-lg">
+          {body}
+        </p>
+
+        {points && (
+          <ul className="mt-10 flex flex-col items-center gap-x-8 gap-y-3 text-xs uppercase tracking-[0.15em] text-paper/80 sm:flex-row">
+            {points.map((p) => (
+              <li key={p} className="flex items-center gap-2">
+                <Check className="text-accent-ink" />
+                {p}
+              </li>
+            ))}
+          </ul>
+        )}
 
         <div className="mt-12 flex flex-col items-center gap-8">
           <Button
-            href="/contact"
+            href="/consultation"
             variant="primary"
             className="hover:text-white"
           >
-            Start free
+            Schedule a consultation
           </Button>
           <MagneticLink
             href={`mailto:${site.email}`}
-            className="font-display text-xl tracking-tight text-paper/80 underline decoration-paper/30 decoration-1 underline-offset-8 transition-colors hover:text-paper hover:decoration-accent-ink md:text-3xl"
+            className="font-display text-lg tracking-tight text-paper/80 underline decoration-paper/30 decoration-1 underline-offset-8 transition-colors hover:text-paper hover:decoration-accent-ink md:text-2xl"
           >
             {site.email}
           </MagneticLink>

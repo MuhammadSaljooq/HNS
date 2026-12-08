@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  // The contact page became the consultation page.
+  async redirects() {
+    return [{ source: "/contact", destination: "/consultation", permanent: true }];
+  },
 };
 
 export default nextConfig;

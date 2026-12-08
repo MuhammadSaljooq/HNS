@@ -16,7 +16,6 @@ export default function CaseStudiesPage() {
   return (
     <>
       <PageHero
-        eyebrow="CASE STUDIES"
         title="Follow-ups that paid off."
         description="Real teams, real numbers. Here's what happened when reminders started sending themselves and the CRM stopped dropping the ball."
       />

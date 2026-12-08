@@ -5,10 +5,10 @@
 brand
 
 ## Users
-Small-business owners, sales and operations leads at SMBs and mid-market teams (fintech, healthcare, logistics, retail, SaaS). They arrive on a laptop during the working day, deciding whether to trust an AI agent with their client follow-ups and CRM. They are busy, sceptical of hype, and need reassurance more than spectacle.
+Owners and office managers of small and mid-sized service businesses: insurance agencies, home services, construction, auto repair, landscaping, medical offices, cabin rentals and similar. They arrive on a laptop or phone during the working day, frustrated by scattered tools and manual work, and want to know whether a custom build is realistic for a business their size. They are busy, sceptical of hype, and need reassurance more than spectacle.
 
 ## Product Purpose
-Marketing site for Next Higher Solutions (NHS) and its flagship product, NHS Autopilot: an AI agent that schedules and sends reminders and follow-ups, paired with a built-in CRM. The site also sells the team's software, cloud, data/AI and growth services. Success is a visitor booking a call or starting free ("Start free" → /contact).
+Marketing site for Next Higher Solutions (NHS), a team that builds custom software around the way each business works: CRM, employee management, workflow automation, job management, customer engagement, smart receptionist, bookkeeping and cloud solutions, plus website development, SEO and ongoing support. Positioning: "Your Business, Our Software" and "We adapt our software to your business, not the other way around." Success is a visitor requesting a consultation (/consultation). Copy source: the 13-page mockup PDF (Dec 2026).
 
 ## Brand Personality
 Confident, trustworthy, precise, engineered. "It just handles it." Plenty of air and no urgency tricks. Character comes from contrast, not colour: bright white pages cut by bold near-black sections, with steel and silver as the only accents, like brushed metal on a well-made instrument. The monospace voice signals engineering rigour.

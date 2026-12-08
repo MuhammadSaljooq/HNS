@@ -1,10 +1,18 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { caseStudies } from "@/content/case-studies";
+import { industries } from "@/content/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = `https://${site.domain}`;
-  const routes = ["", "/services", "/case-studies", "/about", "/contact"];
+  const routes = [
+    "",
+    "/about",
+    "/services",
+    "/industries",
+    "/consultation",
+    "/case-studies",
+  ];
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((path) => ({
     url: `${base}${path}`,
@@ -18,5 +26,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.5,
   }));
 
-  return [...staticEntries, ...caseEntries];
+  const industryEntries: MetadataRoute.Sitemap = industries.map((i) => ({
+    url: `${base}/industries/${i.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...industryEntries, ...caseEntries];
 }

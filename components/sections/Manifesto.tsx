@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { manifesto } from "@/content/about";
 
 /** Large paragraph where words brighten as they scroll through view. */
@@ -13,8 +12,13 @@ export function Manifesto() {
 
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
-    if (!el || prefersReducedMotion()) return;
-    const spans = el.querySelectorAll("[data-word]");
+    if (!el) return;
+    const spans = el.querySelectorAll<HTMLElement>("[data-word]");
+    // Without the scroll effect the words must still read at full strength.
+    if (prefersReducedMotion()) {
+      spans.forEach((s) => (s.style.opacity = "1"));
+      return;
+    }
     const ctx = gsap.context(() => {
       gsap.fromTo(
         spans,
@@ -36,14 +40,11 @@ export function Manifesto() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-4xl px-6 py-32">
-      <div className="mb-10">
-        <Eyebrow>WHY WE EXIST</Eyebrow>
-      </div>
+    <section className="mx-auto max-w-5xl px-6 py-32 md:py-44">
       <p
         ref={ref}
-        className="font-display leading-[1.15] tracking-tight"
-        style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.75rem)" }}
+        className="font-display font-medium leading-[1.02] tracking-[-0.03em]"
+        style={{ fontSize: "clamp(2.25rem, 6vw, 5rem)" }}
       >
         {words.map((w, i) => (
           <span key={i} data-word style={{ opacity: 0.2 }}>

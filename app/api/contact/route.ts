@@ -1,12 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
-const ContactSchema = z.object({
-  name: z.string().min(1, "Name is required").max(120),
-  email: z.string().email("Enter a valid email"),
-  company: z.string().max(160).optional().or(z.literal("")),
-  budget: z.string().min(1, "Select a budget range"),
-  message: z.string().min(10, "Tell us a little more").max(4000),
+/** Consultation request from /consultation. */
+const ConsultationSchema = z.object({
+  name: z.string().trim().min(1, "Enter your full name").max(120),
+  business: z.string().trim().min(1, "Enter your business name").max(160),
+  email: z.string().trim().email("Enter a valid email"),
+  phone: z
+    .string()
+    .trim()
+    .max(40)
+    .refine((v) => v.replace(/\D/g, "").length >= 7, "Enter a valid phone number"),
+  industry: z.string().min(1, "Choose an industry").max(80),
+  needs: z.string().trim().min(10, "Tell us a little more").max(500),
 });
 
 export async function POST(request: Request) {
@@ -17,7 +23,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const parsed = ContactSchema.safeParse(data);
+  const parsed = ConsultationSchema.safeParse(data);
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Validation failed", issues: parsed.error.flatten() },
@@ -25,9 +31,9 @@ export async function POST(request: Request) {
     );
   }
 
-  // TODO: wire a real email/CRM provider here (e.g. Resend, Postmark, or push
-  // straight into NHS Autopilot). For now we just log and acknowledge.
-  console.log("[contact] new enquiry:", parsed.data);
+  // TODO: wire a real email/CRM provider here (e.g. Resend or Postmark).
+  // For now we just log and acknowledge.
+  console.log("[consultation] new request:", parsed.data);
 
   return NextResponse.json({ ok: true }, { status: 200 });
 }

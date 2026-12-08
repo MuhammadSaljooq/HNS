@@ -172,8 +172,8 @@ export function Nav() {
         {/* Right cluster */}
         <div className="flex items-center gap-2">
           <div className="hidden lg:block">
-            <Button href="/contact" variant="primary" className="h-10 px-5">
-              Start free
+            <Button href="/consultation" variant="primary" className="h-10 px-5">
+              Get started
             </Button>
           </div>
           {/* Mobile hamburger */}
@@ -352,8 +352,8 @@ function MobilePanel({
         ))}
       </ul>
       <div className="mt-6" data-mobile-link>
-        <Button href="/contact" variant="primary" className="w-full">
-          Start free
+        <Button href="/consultation" variant="primary" className="w-full">
+          Schedule a consultation
         </Button>
       </div>
     </div>

@@ -50,7 +50,6 @@ export function MethodHorizontal() {
 
           panels.forEach((panel) => {
             const title = panel.querySelector("[data-panel-title]");
-            const bullets = panel.querySelectorAll("[data-panel-bullet]");
             const numeral = panel.querySelector("[data-panel-ghost]");
 
             if (title) {
@@ -66,25 +65,6 @@ export function MethodHorizontal() {
                     containerAnimation: horizontal,
                     start: "left 70%",
                     end: "left 20%",
-                    scrub: true,
-                  },
-                },
-              );
-            }
-            if (bullets.length) {
-              gsap.fromTo(
-                bullets,
-                { x: 40, opacity: 0 },
-                {
-                  x: 0,
-                  opacity: 1,
-                  stagger: 0.08,
-                  ease: "power3.out",
-                  scrollTrigger: {
-                    trigger: panel,
-                    containerAnimation: horizontal,
-                    start: "left 65%",
-                    end: "left 25%",
                     scrub: true,
                   },
                 },
@@ -178,17 +158,17 @@ export function MethodHorizontal() {
       <div className="dot-grid pointer-events-none absolute inset-0 !opacity-[0.04]" />
       <div
         ref={pinRef}
-        className="relative flex flex-col overflow-hidden lg:h-screen"
+        className="relative flex flex-col overflow-hidden lg:motion-safe:h-screen"
       >
         <div
           ref={trackRef}
-          className="flex flex-col lg:h-full lg:flex-row lg:flex-nowrap"
+          className="flex flex-col lg:motion-safe:h-full lg:motion-safe:flex-row lg:motion-safe:flex-nowrap"
         >
           {phases.map((phase) => (
             <article
               key={phase.id}
               data-panel
-              className="relative flex w-full shrink-0 items-center px-[8vw] py-28 lg:h-screen lg:w-screen lg:py-0"
+              className="relative flex w-full shrink-0 items-center px-[8vw] py-28 lg:motion-safe:h-screen lg:motion-safe:w-screen lg:motion-safe:py-0"
             >
               {/* Ghost numeral */}
               <span
@@ -205,7 +185,7 @@ export function MethodHorizontal() {
                   data-panel-anim
                   className="text-xs uppercase tracking-[0.25em] text-[var(--fg-muted)]"
                 >
-                  [ PHASE {phase.index} ]
+                  Step {phase.index}
                 </span>
                 <h3
                   data-panel-title
@@ -218,30 +198,17 @@ export function MethodHorizontal() {
                 </h3>
                 <p
                   data-panel-anim
-                  className="mt-6 max-w-xl text-lg font-medium leading-snug md:text-2xl"
+                  className="mt-8 max-w-xl text-lg leading-snug text-[var(--fg-muted)] md:text-2xl"
                 >
                   {phase.claim}
                 </p>
-                <div className="my-8 h-px w-24 bg-paper/30" />
-                <ul className="flex flex-col gap-2">
-                  {phase.points.map((pt) => (
-                    <li
-                      key={pt}
-                      data-panel-bullet
-                      data-panel-anim
-                      className="text-sm lowercase text-[var(--fg-muted)] md:text-base"
-                    >
-                      <span className="text-accent-ink">—</span> {pt}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </article>
           ))}
         </div>
 
         {/* Progress tracker (desktop only). */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-8 hidden items-center justify-center gap-4 lg:flex">
+        <div className="pointer-events-none absolute inset-x-0 bottom-8 hidden items-center justify-center gap-4 lg:motion-safe:flex">
           <div className="relative h-px w-40 bg-paper/15">
             <div
               ref={progressFillRef}

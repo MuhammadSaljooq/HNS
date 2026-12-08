@@ -4,8 +4,9 @@ import { useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { useLenis } from "@/components/layout/SmoothScroll";
+import { phases } from "@/content/method";
 
-const PHASES = ["CAPTURE", "ORGANIZE", "AUTOMATE", "REMIND", "GROW"];
+const PHASES = phases.map((p) => p.title.toUpperCase());
 const SESSION_KEY = "nhs:preloaded";
 
 /** Fire once the intro finishes so the hero can start its entrance. */
@@ -75,8 +76,11 @@ export function Preloader() {
         onUpdate: () => {
           const val = Math.round(proxy.v);
           counter.textContent = String(val).padStart(3, "0") + "%";
-          // Light labels as the counter crosses 20/40/60/80/100.
-          const lit = Math.min(PHASES.length, Math.floor(val / 20));
+          // Light one label per equal slice of the counter.
+          const lit = Math.min(
+            PHASES.length,
+            Math.floor(val / (100 / PHASES.length)),
+          );
           labels.forEach((el, i) => {
             (el as HTMLElement).style.opacity = i < lit ? "1" : "0.25";
           });

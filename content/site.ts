@@ -1,4 +1,4 @@
-// PLACEHOLDER COPY — replace before launch
+// Contact details below are placeholders — replace before launch.
 
 export type NavChild = { label: string; href: string; blurb?: string };
 export type NavItem = {
@@ -10,15 +10,15 @@ export type NavItem = {
 export type Social = { label: string; href: string };
 
 export const site = {
-  /** Compact wordmark. The last two characters render in the accent color. */
+  /** Compact wordmark. */
   name: "NHS",
   /** Expanded brand name, used in metadata and the footer. */
   fullName: "Next Higher Solutions",
-  /** Flagship product. */
-  product: "NHS Autopilot",
-  tagline: "Follow-ups on autopilot",
+  tagline: "Built around you. Driven by results.",
+  /** Short headline used in metadata titles. */
+  headline: "Your Business, Our Software",
   description:
-    "NHS Autopilot is an AI automation agent that schedules and sends your reminders — paired with a built-in CRM that keeps every contact, deal, and follow-up in one place. Set it once; it never forgets.",
+    "Next Higher Solutions builds custom software around the way your business works — helping you simplify operations, improve efficiency, and get more value from your investment.",
   email: "hello@nexthighersolution.com",
   phone: "+1 (555) 018-2049",
   whatsapp: "+15550182049",
@@ -29,45 +29,34 @@ export const site = {
     { label: "LinkedIn", href: "https://linkedin.com" },
     { label: "GitHub", href: "https://github.com" },
     { label: "X", href: "https://x.com" },
-    { label: "Dribbble", href: "https://dribbble.com" },
   ] satisfies Social[],
 
   nav: [
-    {
-      label: "Product",
-      href: "/services",
-      children: [
-        { label: "AI Reminder Agent", href: "/services#automation" },
-        { label: "Built-in CRM", href: "/services#automation" },
-        { label: "Automated Follow-ups", href: "/services#automation" },
-        { label: "Smart Scheduling", href: "/services#automation" },
-        { label: "Integrations", href: "/services#automation" },
-      ],
-    },
+    { label: "About", href: "/about" },
     {
       label: "Services",
       href: "/services",
       children: [
-        { label: "Software & Product", href: "/services#software" },
-        { label: "Cloud & Platform", href: "/services#cloud" },
-        { label: "Data & AI", href: "/services#data-ai" },
-        { label: "Business Systems", href: "/services#business" },
-        { label: "Growth", href: "/services#growth" },
+        { label: "Custom Software Solutions", href: "/services#software" },
+        { label: "Professional Services", href: "/services#professional" },
       ],
     },
-    { label: "How it works", href: "/#method" },
     {
-      label: "Case Studies",
-      href: "/case-studies",
+      label: "Industries",
+      href: "/industries",
       children: [
-        { label: "All work", href: "/case-studies" },
-        { label: "Fintech", href: "/case-studies?industry=Fintech" },
-        { label: "Healthcare", href: "/case-studies?industry=Healthcare" },
-        { label: "Logistics", href: "/case-studies?industry=Logistics" },
+        { label: "All industries", href: "/industries" },
+        { label: "Insurance Agencies", href: "/industries/insurance-agencies" },
+        { label: "Home Services", href: "/industries/home-services" },
+        { label: "Construction & Contracting", href: "/industries/construction" },
+        { label: "Auto Repair & Service", href: "/industries/auto-repair" },
+        { label: "Landscaping & Outdoor", href: "/industries/landscaping" },
+        { label: "Medical Offices & Healthcare", href: "/industries/medical-offices" },
+        { label: "Cabin Rentals & Hospitality", href: "/industries/cabin-rentals" },
+        { label: "And More", href: "/industries/and-more" },
       ],
     },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Case Studies", href: "/case-studies" },
   ] satisfies NavItem[],
 } as const;
 

@@ -26,18 +26,19 @@ const siteUrl = `https://${site.domain}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${site.fullName} (${site.name}) — ${site.tagline}`,
+    default: `${site.fullName} — ${site.headline}`,
     template: `%s · ${site.fullName}`,
   },
   description: site.description,
   applicationName: site.fullName,
   keywords: [
-    "automated reminders",
-    "AI reminder agent",
-    "CRM software",
-    "follow-up automation",
-    "scheduling automation",
-    site.product,
+    "custom software",
+    "small business software",
+    "CRM",
+    "employee management",
+    "workflow automation",
+    "job management",
+    "website development",
     site.fullName,
   ],
   authors: [{ name: site.fullName, url: siteUrl }],
@@ -50,12 +51,12 @@ export const metadata: Metadata = {
     type: "website",
     url: "/",
     siteName: site.fullName,
-    title: `${site.fullName} (${site.name}) — ${site.tagline}`,
+    title: `${site.fullName} — ${site.headline}`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.fullName} (${site.name}) — ${site.tagline}`,
+    title: `${site.fullName} — ${site.headline}`,
     description: site.description,
   },
   robots: {
@@ -71,7 +72,7 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-// JSON-LD: Organization + WebSite + SoftwareApplication (Autopilot).
+// JSON-LD: Organization + WebSite + ProfessionalService.
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -93,13 +94,19 @@ const jsonLd = {
       publisher: { "@id": `${siteUrl}/#org` },
     },
     {
-      "@type": "SoftwareApplication",
-      name: site.product,
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web",
-      description:
-        "AI automation agent for scheduled and automated reminders, with a built-in CRM.",
-      publisher: { "@id": `${siteUrl}/#org` },
+      "@type": "ProfessionalService",
+      name: site.fullName,
+      url: siteUrl,
+      slogan: site.tagline,
+      description: site.description,
+      serviceType: [
+        "Custom software development",
+        "CRM development",
+        "Workflow automation",
+        "Website development",
+        "Search engine optimization",
+      ],
+      provider: { "@id": `${siteUrl}/#org` },
     },
   ],
 };

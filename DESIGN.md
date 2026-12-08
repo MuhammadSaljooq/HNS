@@ -1,7 +1,7 @@
 # Design
 
 ## Visual theme
-Daylight metal. A cool white canvas with near-black ink. The bold sections ("How it works", the pinned horizontal scroll, the CTA, the loading screen and the footer) are solid ink. Accents are metallic: steel on white, silver on ink, used only for small details such as the hero underline, eyebrow dots, progress lines, the "." and "?" in headlines, and button hover fills. Primary buttons are ink pills on white and silver pills on ink. Section rhythm: white hero → ink "How it works" → white and grey → ink CTA → ink footer.
+Daylight metal. A cool white canvas with near-black ink. The bold sections (home outcomes, the "Our Approach" pinned horizontal scroll on About, the featured industry, the CTA, the loading screen and the footer) are solid ink. Accents are metallic: steel on white, silver on ink, used only for small details such as the hero underline, eyebrow dots, progress lines, the "." and "?" in headlines, and button hover fills. Primary buttons are ink pills on white and silver pills on ink. Section rhythm: white hero → ink "How it works" → white and grey → ink CTA → ink footer.
 
 ## Color
 Tokens live in `app/globals.css` (`@theme`). Use the token classes, never raw hex values, in components.
@@ -39,5 +39,5 @@ The logo is recoloured to match the palette: the original blue parts become grap
 - When a logo file changes, give it a new filename, because the image optimiser caches by URL.
 
 ## Motion
-- Hero: a brushed-steel underline sweeps under "follow-up" (GSAP scaleX, expo.out, at 0.75s into the entrance timeline).
+- Hero: a brushed-steel underline sweeps under "Software" (GSAP scaleX, expo.out, at 0.75s into the entrance timeline).
 - Everything else is unchanged from the original build: preloader counter, Lenis plus GSAP ScrollTrigger, the pinned horizontal method section, the curved clip-path section wipes, SplitText reveals and the magnetic links. All of it respects reduced motion.

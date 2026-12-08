@@ -3,18 +3,14 @@
 import { useRef, useState } from "react";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
-import { useLenis } from "@/components/layout/SmoothScroll";
-import { site } from "@/content/site";
 import { SplitText } from "@/components/ui/SplitText";
 import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Globe } from "@/components/ui/Globe";
 
 export function Hero() {
   const rootRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
-  const lenis = useLenis();
   const [play, setPlay] = useState(false);
 
   // Gate entrance on preloader:done (or play immediately if already seen).
@@ -44,11 +40,10 @@ export function Hero() {
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
-      tl.from("[data-hero-eyebrow]", { y: 20, opacity: 0, duration: 0.6 })
-        .from(
+      tl.from(
           "[data-hero-sub]",
-          { y: 20, opacity: 0, duration: 0.7 },
-          "+=0.5",
+          { y: 20, opacity: 0, duration: 0.7, stagger: 0.12 },
+          1.1,
         )
         .from(
           "[data-hero-btns] > *",
@@ -60,7 +55,7 @@ export function Hero() {
           { opacity: 0, duration: 0.6 },
           "-=0.2",
         )
-        // Highlighter sweeps in as "follow-up" finishes typing (absolute time).
+        // Brushed-steel underline sweeps in as "Software" finishes typing.
         .fromTo(
           "[data-hero-mark]",
           { scaleX: 0 },
@@ -108,12 +103,6 @@ export function Hero() {
     return () => ctx.revert();
   }, []);
 
-  const scrollToMethod = () => {
-    const el = document.getElementById("method");
-    if (el && lenis) lenis.scrollTo(el, { offset: -100 });
-    else el?.scrollIntoView();
-  };
-
   return (
     <section
       ref={rootRef}
@@ -129,17 +118,13 @@ export function Hero() {
         className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 text-left lg:grid-cols-[1.05fr_0.95fr]"
       >
         <div className="flex flex-col items-start">
-        <div data-hero-eyebrow>
-          <Eyebrow>{site.tagline.toUpperCase()}</Eyebrow>
-        </div>
-
         <h1
-          className="mt-8 font-display font-medium leading-[0.9] tracking-[-0.04em]"
-          style={{ fontSize: "clamp(2.25rem, 9vw, 8rem)" }}
+          className="font-display font-medium leading-[0.92] tracking-[-0.04em]"
+          style={{ fontSize: "clamp(2.5rem, 7.2vw, 6rem)" }}
         >
           <span className="block overflow-hidden lg:whitespace-nowrap">
             <SplitText by="char" trigger="manual" play={play} stagger={0.03}>
-              Never miss
+              Your Business,
             </SplitText>
           </span>
           <span className="block overflow-hidden lg:whitespace-nowrap">
@@ -150,7 +135,7 @@ export function Hero() {
               stagger={0.03}
               delay={0.15}
             >
-              a
+              Our
             </SplitText>{" "}
             {/* Brushed-steel underline swept under the key word. */}
             <span className="relative isolate inline-block">
@@ -166,39 +151,36 @@ export function Hero() {
                 stagger={0.03}
                 delay={0.2}
               >
-                follow-up
+                Software
               </SplitText>
             </span>
-          </span>
-          <span className="block overflow-hidden lg:whitespace-nowrap">
-            <SplitText
-              by="char"
-              trigger="manual"
-              play={play}
-              stagger={0.03}
-              delay={0.3}
-            >
-              again
-            </SplitText>
             <span className="text-accent-ink">.</span>
           </span>
         </h1>
 
         <p
           data-hero-sub
-          className="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted md:text-lg"
+          className="mt-8 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg"
         >
-          {site.product} is the AI automation agent that schedules and sends
-          your reminders — with a built-in CRM that keeps every contact, deal,
-          and follow-up in one place. Set it once; it never forgets.
+          Your business is unique. Your software should be too. We build
+          custom software around the way you work, helping you simplify
+          operations, improve efficiency, and get more value from your
+          investment.
+        </p>
+
+        <p
+          data-hero-sub
+          className="mt-6 max-w-xl border-l-2 border-accent-ink pl-5 font-display text-lg leading-snug tracking-[-0.02em] md:text-xl"
+        >
+          We adapt our software to your business, not the other way around.
         </p>
 
         <div data-hero-btns className="mt-10 flex flex-wrap items-center gap-4">
-          <Button href="/contact" variant="primary">
-            Start free
+          <Button href="/consultation" variant="primary">
+            Let&apos;s talk about your business
           </Button>
-          <Button onClick={scrollToMethod} variant="ghost">
-            See how it works
+          <Button href="/services" variant="ghost">
+            Explore our solutions
           </Button>
         </div>
         </div>

@@ -4,33 +4,31 @@ import Link from "next/link";
 import Image from "next/image";
 import { useLenis } from "@/components/layout/SmoothScroll";
 import { site } from "@/content/site";
+import { industries } from "@/content/industries";
 
 const columns: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Software & Product", href: "/services#software" },
-      { label: "Cloud & Platform", href: "/services#cloud" },
-      { label: "Data & AI", href: "/services#data-ai" },
-      { label: "Business Systems", href: "/services#business" },
-      { label: "Growth", href: "/services#growth" },
+      { label: "Custom Software Solutions", href: "/services#software" },
+      { label: "Professional Services", href: "/services#professional" },
+      { label: "Schedule a consultation", href: "/consultation" },
     ],
+  },
+  {
+    title: "Industries",
+    links: industries.map((i) => ({
+      label: i.short,
+      href: `/industries/${i.slug}`,
+    })),
   },
   {
     title: "Company",
     links: [
-      { label: "Method", href: "/#method" },
-      { label: "Case Studies", href: "/case-studies" },
       { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
-  },
-  {
-    title: "Product",
-    links: [
-      { label: "AI Reminder Agent", href: "/services#automation" },
-      { label: "Built-in CRM", href: "/services#automation" },
-      { label: "Book a demo", href: "/contact" },
+      { label: "Our approach", href: "/about#method" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Consultation", href: "/consultation" },
     ],
   },
 ];
@@ -73,7 +71,7 @@ export function Footer() {
               </span>
             </span>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/50">
-              {site.fullName}. {site.tagline}.
+              {site.tagline} Custom software built around the way your business works.
             </p>
             <p className="mt-4 text-xs uppercase tracking-[0.15em] text-paper/60">
               {site.location}

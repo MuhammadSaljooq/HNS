@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { site } from "@/content/site";
 
-export const alt = `${site.fullName} — ${site.tagline}`;
+export const alt = `${site.fullName} — ${site.headline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -38,10 +38,10 @@ export default async function OpengraphImage() {
             letterSpacing: "-0.04em",
           }}
         >
-          <span>Never miss</span>
+          <span>Your Business,</span>
           <span style={{ display: "flex" }}>
-            a&nbsp;
-            <span style={{ borderBottom: "8px solid #56616e" }}>follow-up</span>
+            Our&nbsp;
+            <span style={{ borderBottom: "8px solid #56616e" }}>Software</span>
             <span style={{ color: "#56616e" }}>.</span>
           </span>
         </div>
@@ -54,7 +54,7 @@ export default async function OpengraphImage() {
             maxWidth: 900,
           }}
         >
-          AI reminder agent + built-in CRM. Set it once; it never forgets.
+          Custom software built around the way your business works.
         </div>
       </div>
     ),

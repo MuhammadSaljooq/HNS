@@ -5,7 +5,6 @@ import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 import { ThemeSection } from "@/components/layout/ThemeSection";
 import { SplitText } from "@/components/ui/SplitText";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { phases } from "@/content/method";
 
 export function MethodIntro() {
@@ -37,20 +36,18 @@ export function MethodIntro() {
   return (
     <ThemeSection theme="ink" id="method">
       <div className="mx-auto flex max-w-4xl flex-col items-center px-6 py-40 text-center">
-        <Eyebrow>HOW IT WORKS</Eyebrow>
         <h2
-          className="mt-8 font-display font-medium leading-[0.95] tracking-[-0.03em]"
+          className="font-display font-medium leading-[0.95] tracking-[-0.03em]"
           style={{ fontSize: "clamp(2.5rem, 8vw, 7rem)" }}
         >
           <SplitText by="char" stagger={0.02}>
-            Contact to closed, on autopilot
+            Our Approach
           </SplitText>
         </h2>
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-[var(--fg-muted)] md:text-lg">
-          Autopilot runs the same loop for every contact — capture, organize,
-          automate, remind, grow. You set it up once; the agent handles the
-          follow-ups, and the CRM keeps score. No spreadsheets, no reminders to
-          send the reminders.
+          A simple, proven process that keeps your business in control. You
+          bring the goals and the challenges; we listen, plan, and build with
+          your input every step of the way.
         </p>
 
         <div
