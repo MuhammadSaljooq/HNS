@@ -73,7 +73,7 @@ export function ThemeSection({
           "absolute inset-0 -z-10",
           theme === "light" && "bg-surface",
           theme === "dark" && "bg-canvas",
-          theme === "ink" && "bg-ink",
+          theme === "ink" && "bg-deep",
         )}
         style={{ clipPath: "ellipse(75% 0% at 50% 100%)" }}
       >

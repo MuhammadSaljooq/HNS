@@ -55,23 +55,16 @@ export function Footer() {
 
         <div className="relative grid grid-cols-2 gap-10 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
-            <span className="flex items-center gap-3">
-              <Image
-                src="/brand/nhs-mark-silver.webp"
-                alt=""
-                width={192}
-                height={192}
-                sizes="48px"
-                className="size-12"
-              />
-              <span className="font-display text-lg leading-tight tracking-tight">
-                Next Higher
-                <br />
-                Solutions
-              </span>
-            </span>
+            <Image
+              src="/brand/nhs-lockup-gold-v2.webp"
+              alt={site.fullName}
+              width={1030}
+              height={356}
+              sizes="240px"
+              className="h-auto w-60"
+            />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/50">
-              {site.tagline} Custom software built around the way your business works.
+              Custom software built around the way your business works.
             </p>
             <p className="mt-4 text-xs uppercase tracking-[0.15em] text-paper/60">
               {site.location}

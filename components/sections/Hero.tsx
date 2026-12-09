@@ -138,7 +138,7 @@ export function Hero() {
               Our
             </SplitText>{" "}
             {/* Brushed-steel underline swept under the key word. */}
-            <span className="relative isolate inline-block">
+            <span className="relative isolate inline-block text-accent-ink">
               <span
                 data-hero-mark
                 aria-hidden

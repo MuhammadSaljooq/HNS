@@ -8,7 +8,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const logo = await readFile(join(process.cwd(), "public/brand/nhs-logo-metal.png"));
+  const logo = await readFile(join(process.cwd(), "public/brand/nhs-lockup-gold-v2.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   return new ImageResponse(
@@ -20,14 +20,14 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#fbfbfc",
-          color: "#0c0d0f",
+          background: "#0f1114",
+          color: "#ecebe7",
           padding: "72px",
           fontFamily: "monospace",
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} width={282} height={120} alt="" />
+        <img src={logoSrc} width={390} height={135} alt="" />
 
         <div
           style={{
@@ -41,8 +41,8 @@ export default async function OpengraphImage() {
           <span>Your Business,</span>
           <span style={{ display: "flex" }}>
             Our&nbsp;
-            <span style={{ borderBottom: "8px solid #56616e" }}>Software</span>
-            <span style={{ color: "#56616e" }}>.</span>
+            <span style={{ borderBottom: "8px solid #d8ba80", color: "#d8ba80" }}>Software</span>
+            <span style={{ color: "#d8ba80" }}>.</span>
           </span>
         </div>
 
@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
           style={{
             display: "flex",
             fontSize: 24,
-            color: "#555a62",
+            color: "#a0a4ab",
             maxWidth: 900,
           }}
         >

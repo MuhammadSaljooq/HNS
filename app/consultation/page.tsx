@@ -51,7 +51,7 @@ export default function ConsultationPage() {
             ))}
           </ol>
 
-          <div className="rounded-2xl bg-ink p-7 text-paper" data-theme="ink">
+          <div className="rounded-2xl border border-line bg-deep p-7 text-paper" data-theme="ink">
             <h3 className="font-display text-lg font-medium leading-snug tracking-[-0.02em]">
               Our capabilities are a starting point — not a limit.
             </h3>

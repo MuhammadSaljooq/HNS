@@ -153,7 +153,7 @@ export function MethodHorizontal() {
     <section
       ref={sectionRef}
       data-theme="ink"
-      className="relative bg-ink text-[var(--fg)]"
+      className="relative bg-deep text-[var(--fg)]"
     >
       <div className="dot-grid pointer-events-none absolute inset-0 !opacity-[0.04]" />
       <div

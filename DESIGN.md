@@ -1,29 +1,28 @@
 # Design
 
 ## Visual theme
-Daylight metal. A cool white canvas with near-black ink. The bold sections (home outcomes, the "Our Approach" pinned horizontal scroll on About, the featured industry, the CTA, the loading screen and the footer) are solid ink. Accents are metallic: steel on white, silver on ink, used only for small details such as the hero underline, eyebrow dots, progress lines, the "." and "?" in headlines, and button hover fills. Primary buttons are ink pills on white and silver pills on ink. Section rhythm: white hero → ink "How it works" → white and grey → ink CTA → ink footer.
+Charcoal and champagne gold, taken from the logo. A charcoal canvas with warm off-white text; silver-grey for secondary type; champagne gold for accents (buttons, the hero's "Software", key words, rules, the globe's markers). Bold sections (home outcomes, the About "Our Approach" pinned scroll, the featured industry, the CTA, the preloader) sit on a deeper near-black. Alternate sections use a slightly lifted charcoal surface.
 
 ## Color
-Tokens live in `app/globals.css` (`@theme`). Use the token classes, never raw hex values, in components.
+Tokens live in `app/globals.css` (`@theme`). Use the token classes, never raw hex values, in components. Note the role names predate the dark palette: `ink` is now the light text colour, and solid dark sections use `deep`.
 
 | Token | Hex | Use | Contrast |
 |---|---|---|---|
-| `canvas` | `#fbfbfc` | Page base, `theme="dark"` sections | — |
-| `surface` | `#eef0f3` | `theme="light"` sections, menus, cards | — |
-| `line` | `#dde0e5` | Hairlines | — |
-| `ink` | `#0c0d0f` | Text, `theme="ink"` sections, primary buttons | 19:1 on canvas |
-| `ink-soft` | `#16181b` | Footer, stats pill | — |
-| `ink-muted` | `#555a62` | Secondary text | 6.7:1 on canvas |
-| `paper` | `#e9ebee` | Text on ink | — |
-| `brand` | `#56616e` | Steel: accent text and lines on light, button hover fill | 6.1:1 on canvas; white on it 6.3:1 |
-| `brand-bright` | `#c2c9d2` | Silver: accent on ink | 11.7:1 on ink |
-| `accent` | ink (paper on ink) | Fills: buttons, badges, active chips | — |
-| `accent-ink` | steel (silver on ink) | Accent text, lines, dots | — |
-| `on-accent` | canvas (ink on ink sections) | Text on accent fills | — |
+| `canvas` | `#0f1114` | Page base | — |
+| `surface` | `#171a1f` | `theme="light"` sections, menus | — |
+| `deep` | `#08090b` | `theme="ink"` sections, CTA, preloader | — |
+| `line` | `#272b32` | Hairlines | — |
+| `ink` | `#ecebe7` | Text, and `ink/10`-style tints and borders | 16:1 on canvas |
+| `ink-soft` | `#0b0c0e` | Footer | — |
+| `ink-muted` | `#a0a4ab` | Secondary text | 7.6:1 on canvas |
+| `paper` | `#ecebe7` | Text on deep sections | — |
+| `accent` | `#d2b175` | Gold fills: buttons, badges, active chips | — |
+| `accent-ink` | `#d8ba80` | Gold text, lines, dots | 9.9:1 on canvas |
+| `on-accent` | `#0f1114` | Text on gold fills | — |
+| `brand` | `#e8d3a6` | Light champagne: primary-button hover fill | — |
+| `brand-bright` | `#d8ba80` | Gold on deep sections | — |
 
-Scoped remap: `[data-theme="ink"]` inverts the roles. Accent becomes paper, accent-ink becomes silver, and `--fg` becomes paper.
-
-Rule of thumb: `bg-accent` for fills, `text-accent-ink` / `border-accent-ink` / `bg-accent-ink` for text, lines and dots. `bg-metal` is a brushed-metal gradient for thin accent bars (hero underline, method progress); it follows the scope's accent-ink.
+Rule of thumb: `bg-accent` for fills, `text-accent-ink` / `border-accent-ink` for text, lines and dots. `bg-metal` is a brushed-metal gradient for thin accent bars; it follows accent-ink, so it reads as polished gold. Errors use `red-400`.
 
 ## Typography
 - Body: JetBrains Mono (`font-mono`).
@@ -31,13 +30,12 @@ Rule of thumb: `bg-accent` for fills, `text-accent-ink` / `border-accent-ink` / 
 - `text-wrap: balance` on h1–h3; `text-wrap: pretty` on prose.
 
 ## Logo
-The logo is recoloured to match the palette: the original blue parts become graphite and the orange parts become steel, with the original shading kept so it reads as polished metal.
-- `public/brand/nhs-logo-metal.webp|png`: full lockup in graphite and steel, for light backgrounds. Used in the nav, the OG image and the JSON-LD.
-- `public/brand/nhs-mark-silver.webp`: NH circle mark in silver, for ink backgrounds. Used in the footer.
-- `app/icon.png` and `app/apple-icon.png`: the graphite and steel mark.
-- The colour originals (blue and orange) are not used on the site. The source is a raster export from Canva; replace it with a true vector SVG when the designer supplies one.
+Source: the client's "NHS Logo.png" (silver and champagne-gold lettering on a dark panel). The panel is keyed out to transparency against the charcoal, so the logo only works on dark backgrounds.
+- `public/brand/nhs-logo-gold-v2.webp`: lockup without the tagline, used in the nav.
+- `public/brand/nhs-lockup-gold-v2.webp|png`: lockup with "Built around you. Driven by results.", used in the footer, the OG image and the JSON-LD.
+- `app/icon.png` and `app/apple-icon.png`: the NH mark on a charcoal square.
 - When a logo file changes, give it a new filename, because the image optimiser caches by URL.
 
 ## Motion
-- Hero: a brushed-steel underline sweeps under "Software" (GSAP scaleX, expo.out, at 0.75s into the entrance timeline).
+- Hero: a brushed-gold underline sweeps under "Software" (GSAP scaleX, expo.out, at 0.75s into the entrance timeline).
 - Everything else is unchanged from the original build: preloader counter, Lenis plus GSAP ScrollTrigger, the pinned horizontal method section, the curved clip-path section wipes, SplitText reveals and the magnetic links. All of it respects reduced motion.

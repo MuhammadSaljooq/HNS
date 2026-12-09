@@ -16,13 +16,13 @@ function Wordmark() {
   return (
     <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.fullName} — home`}>
       <Image
-        src="/brand/nhs-logo-metal.webp"
+        src="/brand/nhs-logo-gold-v2.webp"
         alt={site.fullName}
-        width={960}
-        height={409}
+        width={958}
+        height={315}
         priority
-        sizes="96px"
-        className="h-10 w-auto md:h-11"
+        sizes="160px"
+        className="h-10 w-auto md:h-12"
       />
     </Link>
   );
@@ -79,7 +79,7 @@ export function Nav() {
           // Shrink after 100px.
           quickH.current?.(y > 100 ? 56 : 64);
           pill.style.backgroundColor =
-            y > 100 ? "rgba(251,251,252,0.9)" : "rgba(251,251,252,0.72)";
+            y > 100 ? "rgba(15,17,20,0.92)" : "rgba(15,17,20,0.72)";
           // Hide when scrolling down past 60% vh; show on scroll up.
           if (self.direction === 1 && y > vh * 0.6) {
             quickY.current?.(-150);
@@ -147,7 +147,7 @@ export function Nav() {
       <div
         ref={pillRef}
         className="flex items-center justify-between rounded-full border border-ink/10 px-6 backdrop-blur-xl md:px-8"
-        style={{ height: 64, backgroundColor: "rgba(251,251,252,0.72)" }}
+        style={{ height: 64, backgroundColor: "rgba(15,17,20,0.72)" }}
       >
         <Wordmark />
 

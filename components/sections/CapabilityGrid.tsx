@@ -45,7 +45,7 @@ export function CapabilityGrid({
         <li className="border-b border-r border-[color:var(--rule)]">
           <Link
             href={link.href}
-            className="group flex h-full min-h-32 items-end justify-between gap-4 bg-accent p-6 text-on-accent transition-colors hover:bg-brand hover:text-white md:p-8"
+            className="group flex h-full min-h-32 items-end justify-between gap-4 bg-accent p-6 text-on-accent transition-colors hover:bg-brand md:p-8"
           >
             <span className="text-xs uppercase tracking-[0.15em]">
               {link.label}

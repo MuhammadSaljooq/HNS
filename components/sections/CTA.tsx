@@ -55,7 +55,7 @@ export function CTA({ lines = defaults.lines, body = defaults.body, points }: CT
     <section
       ref={ref}
       data-theme="ink"
-      className="relative z-10 flex min-h-screen shadow-[0_2px_0_0_var(--color-ink)] flex-col items-center justify-center overflow-hidden bg-ink px-6 py-32 text-center text-paper"
+      className="relative z-10 flex min-h-screen shadow-[0_2px_0_0_var(--color-deep)] flex-col items-center justify-center overflow-hidden bg-deep px-6 py-32 text-center text-paper"
     >
       <div className="dot-grid pointer-events-none absolute inset-0" />
       {/* Accent radial glow */}
@@ -103,7 +103,6 @@ export function CTA({ lines = defaults.lines, body = defaults.body, points }: CT
           <Button
             href="/consultation"
             variant="primary"
-            className="hover:text-white"
           >
             Schedule a consultation
           </Button>

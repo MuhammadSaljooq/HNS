@@ -11,11 +11,11 @@ Owners and office managers of small and mid-sized service businesses: insurance 
 Marketing site for Next Higher Solutions (NHS), a team that builds custom software around the way each business works: CRM, employee management, workflow automation, job management, customer engagement, smart receptionist, bookkeeping and cloud solutions, plus website development, SEO and ongoing support. Positioning: "Your Business, Our Software" and "We adapt our software to your business, not the other way around." Success is a visitor requesting a consultation (/consultation). Copy source: the 13-page mockup PDF (Dec 2026).
 
 ## Brand Personality
-Confident, trustworthy, precise, engineered. "It just handles it." Plenty of air and no urgency tricks. Character comes from contrast, not colour: bright white pages cut by bold near-black sections, with steel and silver as the only accents, like brushed metal on a well-made instrument. The monospace voice signals engineering rigour.
+Confident, trustworthy, precise, premium. "Built around you. Driven by results." Plenty of air and no urgency tricks. Character comes from the logo's materials: charcoal, brushed silver and champagne gold, like a well-made instrument. The monospace voice signals engineering rigour.
 
 ## Anti-references
 - Generic SaaS blue-and-purple gradient landing pages.
-- Dark "hacker terminal" aesthetics (the original dark direction, retired Nov 2026).
+- Dark "hacker terminal" aesthetics: neon, green-on-black, glitch. (The Dec 2026 charcoal-and-gold palette is dark but warm and premium, not this.)
 - Pale, timid, all-neutral light themes with a muted accent (tried Nov 2026 and rejected as "no soul").
 - Acid lime / neon fills (tried Nov 2026 and rejected as "childish, not professional").
 - Cream/beige "editorial" backgrounds.

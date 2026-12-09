@@ -112,7 +112,7 @@ export function Preloader() {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-deep"
       style={{ clipPath: "inset(0 0 0 0)" }}
       aria-hidden
     >

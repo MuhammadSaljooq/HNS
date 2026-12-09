@@ -10,12 +10,12 @@ import { cn } from "@/lib/utils";
 
 /** Deterministic-ish accent tint per card, varied by index. */
 const tints = [
-  "from-surface to-[#d6efe2]",
-  "from-surface to-[#dbe6f3]",
-  "from-surface to-[#f2dde3]",
-  "from-surface to-[#e5def3]",
-  "from-surface to-[#d5eeeb]",
-  "from-surface to-[#efe9d6]",
+  "from-surface to-[#18211d]",
+  "from-surface to-[#181d26]",
+  "from-surface to-[#241b1f]",
+  "from-surface to-[#1f1b27]",
+  "from-surface to-[#172221]",
+  "from-surface to-[#232019]",
 ];
 
 export function CaseStudiesGrid() {

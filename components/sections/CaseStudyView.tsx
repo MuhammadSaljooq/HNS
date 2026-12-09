@@ -90,7 +90,7 @@ export function CaseStudyView({
       >
         <div
           ref={coverInnerRef}
-          className="absolute inset-0 -top-[10%] h-[120%] bg-gradient-to-br from-surface to-[#d6efe2]"
+          className="absolute inset-0 -top-[10%] h-[120%] bg-gradient-to-br from-surface to-[#18211d]"
         />
         <div className="dot-grid absolute inset-0" />
         <div className="absolute inset-0 flex items-end">

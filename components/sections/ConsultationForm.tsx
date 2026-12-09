@@ -159,7 +159,7 @@ export function ConsultationForm({ industries }: { industries: string[] }) {
       </div>
 
       {errors.form && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-red-400">
           {errors.form}
         </p>
       )}
@@ -168,7 +168,7 @@ export function ConsultationForm({ industries }: { industries: string[] }) {
         <button
           type="submit"
           disabled={status === "pending"}
-          className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full bg-accent px-8 text-xs font-medium uppercase tracking-[0.15em] text-on-accent transition-colors before:absolute before:inset-0 before:origin-bottom before:scale-y-0 before:bg-brand before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-white hover:before:scale-y-100 disabled:cursor-wait disabled:opacity-60 sm:self-start"
+          className="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-full bg-accent px-8 text-xs font-medium uppercase tracking-[0.15em] text-on-accent transition-colors before:absolute before:inset-0 before:origin-bottom before:scale-y-0 before:bg-brand before:transition-transform before:duration-500 before:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-on-accent hover:before:scale-y-100 disabled:cursor-wait disabled:opacity-60 sm:self-start"
         >
           <span className="relative z-10">
             {status === "pending" ? "Sending…" : "Request my consultation"}
@@ -186,7 +186,7 @@ export function ConsultationForm({ industries }: { industries: string[] }) {
 function baseInput(hasError?: boolean) {
   return cn(
     "peer w-full border-b bg-transparent py-3 text-base outline-none transition-colors placeholder-transparent",
-    hasError ? "border-red-700" : "border-ink/20 focus:border-accent-ink",
+    hasError ? "border-red-400" : "border-ink/20 focus:border-accent-ink",
   );
 }
 
@@ -257,7 +257,7 @@ function Field({
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-700">
+        <p id={`${id}-error`} className="mt-2 text-xs text-red-400">
           {error}
         </p>
       )}
@@ -297,7 +297,7 @@ function SelectField({
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
           "w-full border-b bg-transparent py-3 text-base outline-none transition-colors [&>option]:bg-surface",
-          error ? "border-red-700" : "border-ink/20 focus:border-accent-ink",
+          error ? "border-red-400" : "border-ink/20 focus:border-accent-ink",
         )}
       >
         <option value="">Select your industry</option>
@@ -308,7 +308,7 @@ function SelectField({
         ))}
       </select>
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-700">
+        <p id={`${id}-error`} className="mt-2 text-xs text-red-400">
           {error}
         </p>
       )}

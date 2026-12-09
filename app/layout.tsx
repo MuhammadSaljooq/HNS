@@ -68,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbfbfc",
+  themeColor: "#0f1114",
   colorScheme: "dark",
 };
 
@@ -82,7 +82,7 @@ const jsonLd = {
       name: site.fullName,
       alternateName: site.name,
       url: siteUrl,
-      logo: `${siteUrl}/brand/nhs-logo-metal.png`,
+      logo: `${siteUrl}/brand/nhs-lockup-gold-v2.png`,
       email: site.email,
       description: site.description,
     },
